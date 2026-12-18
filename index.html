@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>มือยิงผีทะลุมิติ</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HUD -->
+  <div id="hud">
+    <div id="top-left">
+      <span id="hearts">❤️❤️❤️</span>
+      <div id="hpbar"><div id="hpfill"></div></div>
+    </div>
+    <div id="top-right">
+      <div id="wave">WAVE 1</div>
+      <div id="score">SCORE 0</div>
+    </div>
+    <div id="status">ส่องกล้องไปที่การ์ด 2 ใบ (การ์ดคน + การ์ดผี)</div>
+    <div id="crosshair"></div>
+    <div id="banner"></div>
+    <div id="flash"></div>
+  </div>
+
+  <!-- Start / Game over overlay -->
+  <div id="overlay">
+    <h1>👻 มือยิงผีทะลุมิติ</h1>
+    <p id="overlay-text">วางการ์ด 2 ใบบนโต๊ะ แล้วส่องกล้องให้เห็นทั้งคู่<br />แตะที่ตัวผีเพื่อยิง อย่าให้ผีถึงตัวคน!</p>
+    <button id="startBtn">เริ่มเกม</button>
+  </div>
+
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind; maxTrack: 2; filterMinCF: 0.0001; filterBeta: 0.001; uiScanning: no; uiLoading: yes"
+    color-space="sRGB"
+    renderer="colorManagement: true; physicallyCorrectLights: true"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false"
+  >
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <a-light type="ambient" intensity="1.2"></a-light>
+    <a-light type="directional" intensity="1.5" position="1 2 3"></a-light>
+
+    <!-- การ์ด 1 (targetIndex 0) = คน -->
+    <a-entity id="humanAnchor" mindar-image-target="targetIndex: 0"></a-entity>
+
+    <!-- การ์ด 2 (targetIndex 1) = ผี / ประตูมิติ -->
+    <a-entity id="ghostAnchor" mindar-image-target="targetIndex: 1">
+      <a-torus color="#a855f7" radius="0.28" radius-tubular="0.02" rotation="0 0 0" position="0 0 0.02"
+               animation="property: rotation; to: 0 0 360; dur: 4000; loop: true; easing: linear"></a-torus>
+    </a-entity>
+  </a-scene>
+
+  <script src="script.js"></script>
+</body>
+</html>

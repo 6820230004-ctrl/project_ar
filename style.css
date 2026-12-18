@@ -1,0 +1,34 @@
+html, body { margin: 0; height: 100%; overflow: hidden; font-family: "Segoe UI", "Noto Sans Thai", sans-serif; }
+a-scene { position: fixed; inset: 0; }
+
+#hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; color: #fff; text-shadow: 0 2px 4px #000a; }
+#top-left { position: absolute; top: 12px; left: 12px; font-size: 22px; }
+#hpbar { width: 120px; height: 10px; background: #0008; border-radius: 6px; margin-top: 4px; overflow: hidden; }
+#hpfill { height: 100%; width: 100%; background: linear-gradient(90deg, #ef4444, #22c55e); transition: width .25s; }
+#top-right { position: absolute; top: 12px; right: 12px; text-align: right; font-weight: 800; font-size: 18px; }
+#status { position: absolute; bottom: 24px; left: 0; right: 0; text-align: center; font-size: 16px; padding: 8px 12px; background: #0007; }
+#status.hidden { display: none; }
+#crosshair { position: absolute; top: 50%; left: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px;
+  border: 2px solid #fff; border-radius: 50%; opacity: .7; }
+#crosshair::before, #crosshair::after { content: ""; position: absolute; background: #fff; }
+#crosshair::before { left: 50%; top: -6px; bottom: -6px; width: 2px; margin-left: -1px; }
+#crosshair::after { top: 50%; left: -6px; right: -6px; height: 2px; margin-top: -1px; }
+
+#banner { position: absolute; top: 30%; left: 0; right: 0; text-align: center; font-weight: 900; font-size: 34px;
+  opacity: 0; transition: opacity .3s; line-height: 1.4; }
+#banner.show { opacity: 1; }
+#banner small { display: block; font-size: 18px; font-weight: 700; color: #fde047; }
+
+#flash { position: absolute; inset: 0; background: #ef4444; opacity: 0; transition: opacity .3s; }
+#flash.on { opacity: .45; transition: none; }
+
+.tap { position: fixed; width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 3px solid #fde047; border-radius: 50%;
+  z-index: 11; pointer-events: none; animation: tap .35s ease-out forwards; }
+@keyframes tap { to { transform: scale(2); opacity: 0; } }
+
+#overlay { position: fixed; inset: 0; z-index: 20; background: #000c; color: #fff; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; padding: 24px; }
+#overlay h1 { font-size: 30px; margin: 0 0 12px; }
+#overlay p { font-size: 16px; line-height: 1.7; margin: 0 0 24px; }
+#overlay button { font-size: 20px; font-weight: 700; padding: 14px 40px; border: 0; border-radius: 999px; background: #a855f7; color: #fff; }
+#overlay.hidden { display: none; }
